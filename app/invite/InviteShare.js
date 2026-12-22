@@ -1,5 +1,6 @@
 'use client';
 
+import { useLanguage } from '@/components/LanguageProvider';
 import { useId, useRef, useState } from 'react';
 import { Share2 } from 'lucide-react';
 
@@ -35,6 +36,7 @@ function copyWithSelection(value) {
 }
 
 export default function InviteShare({ title, text, url }) {
+  const { t } = useLanguage();
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
   const [showManualCopy, setShowManualCopy] = useState(false);
@@ -58,8 +60,8 @@ export default function InviteShare({ title, text, url }) {
 
     setShowManualCopy(!copied);
     setStatus(copied
-      ? '초청장 링크를 복사했습니다. 카카오톡이나 문자에 붙여넣어 전해 주십시오.'
-      : '자동 복사가 어렵습니다. 아래 링크를 길게 눌러 복사해 주십시오.');
+      ? t("초청장 링크를 복사했습니다. 카카오톡이나 문자에 붙여넣어 전해 주십시오.")
+      : t("자동 복사가 어렵습니다. 아래 링크를 길게 눌러 복사해 주십시오."));
   }
 
   async function handleShare() {
@@ -97,14 +99,14 @@ export default function InviteShare({ title, text, url }) {
         aria-busy={busy}
         aria-describedby={status ? statusId : undefined}
       >
-        공유하기 <Share2 size={19} aria-hidden="true" />
+        {t("공유하기")} <Share2 size={19} aria-hidden="true" />
       </button>
       <p className="invite-share-status" id={statusId} role="status" aria-live="polite" aria-atomic="true">
         {status}
       </p>
       {showManualCopy && (
         <div className="invite-share-manual">
-          <label htmlFor={inputId}>초청장 링크</label>
+          <label htmlFor={inputId}>{t("초청장 링크")}</label>
           <input
             id={inputId}
             type="text"

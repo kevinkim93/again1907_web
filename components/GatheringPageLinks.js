@@ -1,3 +1,4 @@
+import { getLanguage } from '@/lib/language-server';
 import Link from 'next/link';
 import './GatheringDetailPage.css';
 
@@ -10,11 +11,12 @@ export const gatheringPageLinks = [
   { href: '/gathering/media', label: '영상·포스터' },
 ];
 
-export default function GatheringPageLinks({ currentPath }) {
+export default async function GatheringPageLinks({ currentPath }) {
+  const { t, href: local } = await getLanguage();
   return (
-    <nav className="page-width gathering-page-links" aria-label="사이트 안내">
+    <nav className="page-width gathering-page-links" aria-label={t("사이트 안내")}>
       {gatheringPageLinks.map(({ href, label }) => (
-        <Link key={href} href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</Link>
+        <Link key={href} href={local(href)} aria-current={currentPath === href ? 'page' : undefined}>{t(label)}</Link>
       ))}
     </nav>
   );

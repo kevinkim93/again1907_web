@@ -1,3 +1,4 @@
+import { getLanguage } from '@/lib/language-server';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import GatheringDetailPage from '@/components/GatheringDetailPage';
@@ -7,11 +8,13 @@ import './history.css';
 
 const path = '/history';
 
-export const metadata = createPageMetadata({
-  title: '부흥의 역사',
-  description: '1903년 원산에서 1907년 평양대부흥, 1909년 백만인 구령운동까지. 말씀과 회개, 기도와 삶의 변화로 이어진 부흥의 역사와 Again1907의 오늘을 만납니다.',
-  path,
-});
+export async function generateMetadata() {
+  return createPageMetadata(await getLanguage(), {
+    title: '부흥의 역사',
+    description: '1903년 원산에서 1907년 평양대부흥, 1909년 백만인 구령운동까지. 말씀과 회개, 기도와 삶의 변화로 이어진 부흥의 역사와 Again1907의 오늘을 만납니다.',
+    path,
+  });
+}
 
 const timeline = [
   {
@@ -67,34 +70,35 @@ const references = [
   { title: '한국민족문화대백과사전 · 백만명 구령운동', href: 'https://encykorea.aks.ac.kr/Article/E0076756' },
 ];
 
-function SourceLinks({ numbers }) {
+function SourceLinks({ numbers, t }) {
   return <span className="history-citations">{numbers.map((number) => (
-    <a key={number} href={`#history-source-${number}`} aria-label={`참고 자료 ${number}: ${references[number - 1].title}`}>[{number}]</a>
+    <a key={number} href={`#history-source-${number}`} aria-label={`${t("참고 자료")} ${number}: ${t(references[number - 1].title)}`}>[{number}]</a>
   ))}</span>;
 }
 
-export default function HistoryPage() {
+export default async function HistoryPage() {
+  const { t, href: local } = await getLanguage();
   return (
     <GatheringDetailPage
-      title="부흥의 역사"
+      title={t("부흥의 역사")}
       path={path}
-      edition="1907 평양대부흥 · Again1907"
-      intro="말씀 앞에 자신을 돌아보고, 함께 기도하며 삶으로 응답했던 사람들. 원산과 평양에서 이어진 부흥의 발자취를 돌아봅니다."
+      edition={t("1907 평양대부흥 · Again1907")}
+      intro={t("말씀 앞에 자신을 돌아보고, 함께 기도하며 삶으로 응답했던 사람들. 원산과 평양에서 이어진 부흥의 발자취를 돌아봅니다.")}
       className="history-page"
       showFloatingActions={false}
     >
       <section className="history-section" aria-labelledby="history-timeline-title">
         <div className="history-section-heading">
           <p className="history-kicker">1903 — 1909</p>
-          <h2 id="history-timeline-title">부흥의 발자취</h2>
+          <h2 id="history-timeline-title">{t("부흥의 발자취")}</h2>
         </div>
         <ol className="history-timeline">
           {timeline.map(({ date, title, text, sources }) => (
             <li key={date}>
               <p className="history-date">{date}</p>
               <div className="history-timeline-copy">
-                <h3>{title}</h3>
-                <p>{text}<SourceLinks numbers={sources} /></p>
+                <h3>{t(title)}</h3>
+                <p>{t(text)}<SourceLinks t={t} numbers={sources} /></p>
               </div>
             </li>
           ))}
@@ -103,15 +107,15 @@ export default function HistoryPage() {
 
       <section className="history-section" aria-labelledby="history-characteristics-title">
         <div className="history-section-heading">
-          <p className="history-kicker">부흥이 남긴 신앙의 모습</p>
-          <h2 id="history-characteristics-title">말씀에서 삶으로</h2>
+          <p className="history-kicker">{t("부흥이 남긴 신앙의 모습")}</p>
+          <h2 id="history-characteristics-title">{t("말씀에서 삶으로")}</h2>
         </div>
         <div className="history-characteristics">
           {characteristics.map(({ title, subtitle, text, source }) => (
-            <div className="history-characteristic" key={title}>
-              <h3>{title}</h3>
-              <p className="history-characteristic-subtitle">{subtitle}</p>
-              <p>{text}<SourceLinks numbers={[source]} /></p>
+            <div className="history-characteristic" key={t(title)}>
+              <h3>{t(title)}</h3>
+              <p className="history-characteristic-subtitle">{t(subtitle)}</p>
+              <p>{t(text)}<SourceLinks t={t} numbers={[source]} /></p>
             </div>
           ))}
         </div>
@@ -120,31 +124,31 @@ export default function HistoryPage() {
       <section className="history-section history-today" aria-labelledby="history-today-title">
         <div className="history-section-heading">
           <p className="history-kicker">Again1907</p>
-          <h2 id="history-today-title">오늘, 다시 함께 기도하며</h2>
+          <h2 id="history-today-title">{t("오늘, 다시 함께 기도하며")}</h2>
         </div>
         <div className="history-today-copy">
-          <p>1907년의 역사는 오늘의 우리에게도 질문을 건넵니다. 말씀 앞에서 자신을 돌아보고, 회개를 일상의 변화로 이어 가고 있는지 묻게 합니다.</p>
-          <p>Again1907 평양대부흥회는 그 역사를 기억하며 함께 말씀을 듣고 기도하는 자리입니다. 앞선 집회들을 이어, 이제 제6차 집회를 준비하고 있습니다.</p>
-          <p>이번 집회에는 예배와 말씀, 기도와 간증, 하나무브먼트의 뮤지컬 ‘평양의 그날, 우리의 그날’이 마련되어 있습니다. 그날의 부흥을 돌아보며 오늘의 믿음과 삶을 함께 세워 가기를 소망합니다.</p>
-          <Link className="text-link" href="/gathering/schedule">제6차 집회 일정 <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <p>{t("1907년의 역사는 오늘의 우리에게도 질문을 건넵니다. 말씀 앞에서 자신을 돌아보고, 회개를 일상의 변화로 이어 가고 있는지 묻게 합니다.")}</p>
+          <p>{t("Again1907 평양대부흥회는 그 역사를 기억하며 함께 말씀을 듣고 기도하는 자리입니다. 앞선 집회들을 이어, 이제 제6차 집회를 준비하고 있습니다.")}</p>
+          <p>{t("이번 집회에는 예배와 말씀, 기도와 간증, 하나무브먼트의 뮤지컬 ‘평양의 그날, 우리의 그날’이 마련되어 있습니다. 그날의 부흥을 돌아보며 오늘의 믿음과 삶을 함께 세워 가기를 소망합니다.")}</p>
+          <Link className="text-link" href={local("/gathering/schedule")}>{t("제6차 집회 일정")} <ArrowUpRight size={17} aria-hidden="true" /></Link>
         </div>
       </section>
 
       <section className="history-invitation" aria-labelledby="history-invitation-title">
         <div>
-          <p className="history-kicker">제6차 Again1907 평양대부흥회</p>
-          <h2 id="history-invitation-title">함께 기도하는 자리에 초청합니다</h2>
-          <p className="history-invitation-facts"><span>2027년 1월 25일(월)–30일(토)</span><span aria-hidden="true"> · </span><span>{gathering.venue}</span></p>
+          <p className="history-kicker">{t("제6차 Again1907 평양대부흥회")}</p>
+          <h2 id="history-invitation-title">{t("함께 기도하는 자리에 초청합니다")}</h2>
+          <p className="history-invitation-facts"><span>{t("2027년 1월 25일(월)–30일(토)")}</span><span aria-hidden="true"> · </span><span>{t(gathering.venue)}</span></p>
         </div>
-        <Link className="button button-light" href="/invite">제6차 집회 초청장 <ArrowUpRight size={18} aria-hidden="true" /></Link>
+        <Link className="button button-light" href={local("/invite")}>{t("제6차 집회 초청장")} <ArrowUpRight size={18} aria-hidden="true" /></Link>
       </section>
 
       <section className="history-sources" aria-labelledby="history-sources-title">
-        <h2 id="history-sources-title">참고 자료</h2>
+        <h2 id="history-sources-title">{t("참고 자료")}</h2>
         <ol>
           {references.map(({ title, href }, index) => (
             <li key={href} id={`history-source-${index + 1}`}>
-              <a href={href} target="_blank" rel="noopener noreferrer">{title}<span className="sr-only"> (새 탭)</span></a>
+              <a href={href} target="_blank" rel="noopener noreferrer">{t(title)}<span className="sr-only"> {t("(새 탭)")}</span></a>
             </li>
           ))}
         </ol>

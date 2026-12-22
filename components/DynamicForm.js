@@ -1,9 +1,11 @@
 'use client';
 
+import { useLanguage } from '@/components/LanguageProvider';
 import { useState, useEffect, useRef } from 'react';
 
 // 숙박비 계산 컴포넌트
 function AccommodationCalculator({ formData, formSchema, settings, field, handleChange }) {
+  const { t } = useLanguage();
   // 무료 체크박스 필드 ID
   const freeOptionFieldId = `${field.id}_free`;
   const isFree = formData[freeOptionFieldId] || false;
@@ -80,7 +82,7 @@ function AccommodationCalculator({ formData, formSchema, settings, field, handle
   if (!field.dateOptions || field.dateOptions.length === 0) {
     return (
       <div className="bg-gray-50 border border-gray-300 rounded-lg p-4">
-        <p className="text-sm text-black sm:text-gray-900">관리자가 숙박 날짜 옵션을 설정하지 않았습니다.</p>
+        <p className="text-sm text-black sm:text-gray-900">{t("관리자가 숙박 날짜 옵션을 설정하지 않았습니다.")}</p>
       </div>
     );
   }
@@ -88,7 +90,7 @@ function AccommodationCalculator({ formData, formSchema, settings, field, handle
   if (!field.roomTypes || field.roomTypes.length === 0) {
     return (
       <div className="bg-gray-50 border border-gray-300 rounded-lg p-4">
-        <p className="text-sm text-black sm:text-gray-900">관리자가 방 타입을 설정하지 않았습니다.</p>
+        <p className="text-sm text-black sm:text-gray-900">{t("관리자가 방 타입을 설정하지 않았습니다.")}</p>
       </div>
     );
   }
@@ -97,7 +99,7 @@ function AccommodationCalculator({ formData, formSchema, settings, field, handle
   if (selectedDates.length === 0) {
     return (
       <div className="bg-gray-50 border border-gray-300 rounded-lg p-4">
-        <p className="text-sm text-black sm:text-gray-900">숙박 날짜를 하나 이상 선택해주세요.</p>
+        <p className="text-sm text-black sm:text-gray-900">{t("숙박 날짜를 하나 이상 선택해주세요.")}</p>
       </div>
     );
   }
@@ -106,7 +108,7 @@ function AccommodationCalculator({ formData, formSchema, settings, field, handle
   if (!selectedRoomType) {
     return (
       <div className="bg-gray-50 border border-gray-300 rounded-lg p-4">
-        <p className="text-sm text-black sm:text-gray-900">방 타입을 선택해주세요.</p>
+        <p className="text-sm text-black sm:text-gray-900">{t("방 타입을 선택해주세요.")}</p>
       </div>
     );
   }
@@ -114,14 +116,14 @@ function AccommodationCalculator({ formData, formSchema, settings, field, handle
   if (!field.accommodationPricing) {
     return (
       <div className="bg-gray-50 border border-gray-300 rounded-lg p-4">
-        <p className="text-sm text-black sm:text-gray-900">관리자가 가격 정보를 설정하지 않았습니다.</p>
+        <p className="text-sm text-black sm:text-gray-900">{t("관리자가 가격 정보를 설정하지 않았습니다.")}</p>
       </div>
     );
   }
 
   return (
     <div className="bg-green-50 border border-green-300 rounded-lg p-4">
-      <h3 className="font-semibold text-green-900 mb-3">숙박비 계산</h3>
+      <h3 className="font-semibold text-green-900 mb-3">{t("숙박비 계산")}</h3>
 
       {/* 무료 전환 체크박스 */}
       {field.enableFreeOption && (
@@ -134,7 +136,7 @@ function AccommodationCalculator({ formData, formSchema, settings, field, handle
               className="w-4 h-4"
             />
             <span className="text-sm font-medium text-black sm:text-gray-900">
-              {field.freeOptionLabel || '무료 (봉사자/스텝)'}
+              {t(field.freeOptionLabel) || t("무료 (봉사자/스텝)")}
             </span>
           </label>
         </div>
@@ -142,46 +144,46 @@ function AccommodationCalculator({ formData, formSchema, settings, field, handle
 
       <div className="space-y-2 text-sm">
         <div className="flex justify-between">
-          <span className="text-black sm:text-gray-700">방 타입:</span>
-          <span className="font-medium text-black sm:text-gray-900">{selectedRoomType}</span>
+          <span className="text-black sm:text-gray-700">{t("방 타입:")}</span>
+          <span className="font-medium text-black sm:text-gray-900">{t(selectedRoomType)}</span>
         </div>
 
         {roomTypeOption?.type === 'gender' && (
           <div className="flex justify-between">
-            <span className="text-black sm:text-gray-700">인원:</span>
+            <span className="text-black sm:text-gray-700">{t("인원:")}</span>
             <span className="font-medium text-black sm:text-gray-900">
-              {peopleCount}명 (남 {maleCount}, 여 {femaleCount})
+              {peopleCount}{t("명 (남")} {maleCount}{t(", 여")} {femaleCount})
             </span>
           </div>
         )}
 
         {roomTypeOption?.type === 'count' && (
           <div className="flex justify-between">
-            <span className="text-black sm:text-gray-700">동숙 인원:</span>
-            <span className="font-medium text-black sm:text-gray-900">{peopleCount}명</span>
+            <span className="text-black sm:text-gray-700">{t("동숙 인원:")}</span>
+            <span className="font-medium text-black sm:text-gray-900">{peopleCount}{t("명")}</span>
           </div>
         )}
 
         <div className="flex justify-between">
-          <span className="text-black sm:text-gray-700">숙박 일수:</span>
-          <span className="font-medium text-black sm:text-gray-900">{totalNights}박</span>
+          <span className="text-black sm:text-gray-700">{t("숙박 일수:")}</span>
+          <span className="font-medium text-black sm:text-gray-900">{totalNights}{t("박")}</span>
         </div>
 
         <div className="flex justify-between">
-          <span className="text-black sm:text-gray-700">등록 시기:</span>
-          <span className="font-medium text-black sm:text-gray-900">{isPhase1 ? '1차 등록' : '2차 등록'}</span>
+          <span className="text-black sm:text-gray-700">{t("등록 시기:")}</span>
+          <span className="font-medium text-black sm:text-gray-900">{isPhase1 ? t("1차 등록") : t("2차 등록")}</span>
         </div>
 
         {roomTypeOption?.type !== 'gender' && (
           <div className="flex justify-between">
-            <span className="text-black sm:text-gray-700">1박 요금:</span>
-            <span className="font-medium text-black sm:text-gray-900">{pricePerNight.toLocaleString()}원</span>
+            <span className="text-black sm:text-gray-700">{t("1박 요금:")}</span>
+            <span className="font-medium text-black sm:text-gray-900">{pricePerNight.toLocaleString()}{t("원")}</span>
           </div>
         )}
 
         <div className="border-t border-green-300 pt-2 mt-2 flex justify-between font-bold text-lg">
-          <span className="text-green-900">총 숙박비</span>
-          <span className="text-green-900">{totalAmount.toLocaleString()}원</span>
+          <span className="text-green-900">{t("총 숙박비")}</span>
+          <span className="text-green-900">{totalAmount.toLocaleString()}{t("원")}</span>
         </div>
       </div>
     </div>
@@ -190,6 +192,7 @@ function AccommodationCalculator({ formData, formSchema, settings, field, handle
 
 // 참가비 계산 컴포넌트
 function PaymentCalculator({ formData, formSchema, settings, field, handleChange }) {
+  const { t, en } = useLanguage();
   // 무료 체크박스 필드 ID
   const freeOptionFieldId = `${field.id}_free`;
   const isFree = formData[freeOptionFieldId] || false;
@@ -312,7 +315,7 @@ function PaymentCalculator({ formData, formSchema, settings, field, handleChange
   if (!dobField || !formData[dobField.id]) {
     return (
       <div className="bg-gray-50 border border-gray-300 rounded-lg p-4">
-        <p className="text-sm text-black sm:text-gray-900">생년월일을 입력하면 참가비가 자동으로 계산됩니다.</p>
+        <p className="text-sm text-black sm:text-gray-900">{t("생년월일을 입력하면 참가비가 자동으로 계산됩니다.")}</p>
       </div>
     );
   }
@@ -320,7 +323,7 @@ function PaymentCalculator({ formData, formSchema, settings, field, handleChange
   if (!field.dateOptions || field.dateOptions.length === 0) {
     return (
       <div className="bg-gray-50 border border-gray-300 rounded-lg p-4">
-        <p className="text-sm text-black sm:text-gray-900">관리자가 참석 날짜 옵션을 설정하지 않았습니다.</p>
+        <p className="text-sm text-black sm:text-gray-900">{t("관리자가 참석 날짜 옵션을 설정하지 않았습니다.")}</p>
       </div>
     );
   }
@@ -328,7 +331,7 @@ function PaymentCalculator({ formData, formSchema, settings, field, handleChange
   if (!field.pricing) {
     return (
       <div className="bg-gray-50 border border-gray-300 rounded-lg p-4">
-        <p className="text-sm text-black sm:text-gray-900">관리자가 가격 정보를 설정하지 않았습니다.</p>
+        <p className="text-sm text-black sm:text-gray-900">{t("관리자가 가격 정보를 설정하지 않았습니다.")}</p>
       </div>
     );
   }
@@ -337,7 +340,7 @@ function PaymentCalculator({ formData, formSchema, settings, field, handleChange
   if (selectedDates.length === 0) {
     return (
       <div className="bg-gray-50 border border-gray-300 rounded-lg p-4">
-        <p className="text-sm text-black sm:text-gray-900">참석 날짜를 하나 이상 선택해주세요.</p>
+        <p className="text-sm text-black sm:text-gray-900">{t("참석 날짜를 하나 이상 선택해주세요.")}</p>
       </div>
     );
   }
@@ -346,14 +349,14 @@ function PaymentCalculator({ formData, formSchema, settings, field, handleChange
   if (!phase1Enabled && !phase2Enabled) {
     return (
       <div className="bg-gray-50 border border-gray-300 rounded-lg p-4">
-        <p className="text-sm text-black sm:text-gray-900">가격 정보가 설정되지 않았습니다.</p>
+        <p className="text-sm text-black sm:text-gray-900">{t("가격 정보가 설정되지 않았습니다.")}</p>
       </div>
     );
   }
 
   return (
     <div className="bg-blue-50 border border-blue-300 rounded-lg p-4">
-      <h3 className="font-semibold text-blue-900 mb-3">참가비 계산</h3>
+      <h3 className="font-semibold text-blue-900 mb-3">{t("참가비 계산")}</h3>
 
       {/* 무료 전환 체크박스 */}
       {field.enableFreeOption && (
@@ -366,7 +369,7 @@ function PaymentCalculator({ formData, formSchema, settings, field, handleChange
               className="w-4 h-4"
             />
             <span className="text-sm font-medium text-black sm:text-gray-900">
-              {field.freeOptionLabel || '무료 (봉사자/스텝)'}
+              {t(field.freeOptionLabel) || t("무료 (봉사자/스텝)")}
             </span>
           </label>
         </div>
@@ -374,46 +377,46 @@ function PaymentCalculator({ formData, formSchema, settings, field, handleChange
 
       <div className="space-y-2 text-sm">
         <div className="flex justify-between">
-          <span className="text-black sm:text-gray-700">참가 유형:</span>
-          <span className="font-medium text-black sm:text-gray-900">{isPartial ? `부분 참석 (${selectedDates.length}일)` : '전체 참석'}</span>
+          <span className="text-black sm:text-gray-700">{t("참가 유형:")}</span>
+          <span className="font-medium text-black sm:text-gray-900">{isPartial ? en ? `Selected days (${selectedDates.length})` : `부분 참석 (${selectedDates.length}일)` : t("전체 참석")}</span>
         </div>
 
         {phase1Enabled && phase2Enabled && (
           <div className="flex justify-between">
-            <span className="text-black sm:text-gray-700">등록 시기:</span>
-            <span className="font-medium text-black sm:text-gray-900">{isPhase1 ? '1차 등록' : '2차 등록'}</span>
+            <span className="text-black sm:text-gray-700">{t("등록 시기:")}</span>
+            <span className="font-medium text-black sm:text-gray-900">{isPhase1 ? t("1차 등록") : t("2차 등록")}</span>
           </div>
         )}
 
         <div className="flex justify-between">
-          <span className="text-black sm:text-gray-700">총 인원:</span>
-          <span className="font-medium text-black sm:text-gray-900">{totalPeople}명 (본인 포함)</span>
+          <span className="text-black sm:text-gray-700">{t("총 인원:")}</span>
+          <span className="font-medium text-black sm:text-gray-900">{totalPeople}{t("명 (본인 포함)")}</span>
         </div>
 
         <div className="border-t border-blue-200 pt-2 mt-2">
           {adult > 0 && (
             <div className="flex justify-between">
-              <span className="text-black sm:text-gray-700">성인 {adult}명</span>
-              <span className="text-black sm:text-gray-900">{isFree?0:priceDetails.adult.toLocaleString()}원</span>
+              <span className="text-black sm:text-gray-700">{t("성인")} {adult}{t("명")}</span>
+              <span className="text-black sm:text-gray-900">{isFree?0:priceDetails.adult.toLocaleString()}{t("원")}</span>
             </div>
           )}
           {minor8plus > 0 && (
             <div className="flex justify-between">
-              <span className="text-black sm:text-gray-700">만8세 이상 {minor8plus}명</span>
-              <span className="text-black sm:text-gray-900">{isFree?0:priceDetails.minor8plus.toLocaleString()}원</span>
+              <span className="text-black sm:text-gray-700">{t("만8세 이상")} {minor8plus}{t("명")}</span>
+              <span className="text-black sm:text-gray-900">{isFree?0:priceDetails.minor8plus.toLocaleString()}{t("원")}</span>
             </div>
           )}
           {minorUnder8 > 0 && (
             <div className="flex justify-between">
-              <span className="text-black sm:text-gray-700">만7세 이하 {minorUnder8}명</span>
-              <span className="text-black sm:text-gray-900">{isFree?0:priceDetails.minorUnder8.toLocaleString()}원</span>
+              <span className="text-black sm:text-gray-700">{t("만7세 이하")} {minorUnder8}{t("명")}</span>
+              <span className="text-black sm:text-gray-900">{isFree?0:priceDetails.minorUnder8.toLocaleString()}{t("원")}</span>
             </div>
           )}
         </div>
 
         <div className="border-t border-blue-300 pt-2 mt-2 flex justify-between font-bold text-lg">
-          <span className="text-blue-900">총 참가비</span>
-          <span className="text-blue-900">{totalAmount.toLocaleString()}원</span>
+          <span className="text-blue-900">{t("총 참가비")}</span>
+          <span className="text-blue-900">{totalAmount.toLocaleString()}{t("원")}</span>
         </div>
       </div>
     </div>
@@ -421,6 +424,7 @@ function PaymentCalculator({ formData, formSchema, settings, field, handleChange
 }
 
 export default function DynamicForm({ formSchema, settings, onSubmit, submitButtonText = '등록하기', initialData = null }) {
+  const { t, en } = useLanguage();
   const [formData, setFormData] = useState({});
   const [errors, setErrors] = useState({});
   const [showConfirmModal, setShowConfirmModal] = useState(false);
@@ -488,7 +492,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
       } else {
         // 일반 등록 모드: 이름, 전화번호만 자동 채우기
         const nameField = formSchema.fields.find(f =>
-          f.type === 'text' && (f.label.includes('이름') || f.label.includes('성명'))
+          f.type === 'text' && (f.label.includes("이름") || f.label.includes("성명"))
         );
         if (nameField && initialData.name) {
           autoFilledData[nameField.id] = initialData.name;
@@ -530,7 +534,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
 
       // "단체"가 포함된 방 타입을 우선 선택, 없으면 첫 번째 옵션 선택
       const defaultRoomType =
-        roomTypes.find(rt => typeof rt === 'string' && rt.includes('단체')) ||
+        roomTypes.find(rt => typeof rt === 'string' && rt.includes("단체")) ||
         roomTypes[0];
 
       if (!defaultRoomType) {
@@ -590,7 +594,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
 
       if (field.required) {
         if (!value || (Array.isArray(value) && value.length === 0)) {
-          newErrors[field.id] = `${field.label}은(는) 필수 입력 항목입니다.`;
+          newErrors[field.id] = en ? `${t(field.label)} is required.` : `${field.label}은(는) 필수 입력 항목입니다.`;
         }
       }
 
@@ -599,7 +603,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
         const dateFieldId = `${field.id}_dates`;
         const selectedDates = formData[dateFieldId] || [];
         if (selectedDates.length === 0) {
-          newErrors[field.id] = '참석 날짜를 하나 이상 선택해주세요.';
+          newErrors[field.id] = t("참석 날짜를 하나 이상 선택해주세요.");
         }
       }
 
@@ -608,17 +612,17 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
         const accomDateFieldId = `${field.id}_dates`;
         const selectedAccomDates = formData[accomDateFieldId] || [];
         if (selectedAccomDates.length === 0) {
-          newErrors[field.id] = '숙박 날짜를 하나 이상 선택해주세요.';
+          newErrors[field.id] = t("숙박 날짜를 하나 이상 선택해주세요.");
         }
       }
 
       // 타입별 검증
       if (value) {
         if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-          newErrors[field.id] = '올바른 이메일 형식이 아닙니다.';
+          newErrors[field.id] = t("올바른 이메일 형식이 아닙니다.");
         }
         if (field.type === 'tel' && !/^[\d-]+$/.test(value)) {
-          newErrors[field.id] = '올바른 전화번호 형식이 아닙니다.';
+          newErrors[field.id] = t("올바른 전화번호 형식이 아닙니다.");
         }
       }
     });
@@ -666,7 +670,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
             id={field.id}
             value={value}
             onChange={(e) => handleChange(field.id, e.target.value)}
-            placeholder={field.placeholder}
+            placeholder={t(field.placeholder)}
             className={`w-full border rounded-md p-2 text-gray-900 ${error ? 'border-red-500' : 'border-gray-300'}`}
           />
         );
@@ -686,7 +690,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
               const numericValue = e.target.value.replace(/[^0-9]/g, '');
               handleChange(field.id, numericValue);
             }}
-            placeholder={field.placeholder}
+            placeholder={t(field.placeholder)}
             className={`w-full border rounded-md p-2 text-gray-900 ${error ? 'border-red-500' : 'border-gray-300'}`}
           />
         );
@@ -698,7 +702,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
             id={field.id}
             value={value}
             onChange={(e) => handleChange(field.id, e.target.value)}
-            placeholder={field.placeholder}
+            placeholder={t(field.placeholder)}
             className={`w-full border rounded-md p-2 text-gray-900 ${error ? 'border-red-500' : 'border-gray-300'}`}
           />
         );
@@ -709,7 +713,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
             id={field.id}
             value={value}
             onChange={(e) => handleChange(field.id, e.target.value)}
-            placeholder={field.placeholder}
+            placeholder={t(field.placeholder)}
             rows={4}
             className={`w-full border rounded-md p-2 text-gray-900 ${error ? 'border-red-500' : 'border-gray-300'}`}
           />
@@ -723,9 +727,9 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
             onChange={(e) => handleChange(field.id, e.target.value)}
             className={`w-full border rounded-md p-2 text-gray-900 ${error ? 'border-red-500' : 'border-gray-300'}`}
           >
-            <option value="">선택하세요</option>
+            <option value="">{t("선택하세요")}</option>
             {(field.options || []).map(opt => (
-              <option key={opt} value={opt}>{opt}</option>
+              <option key={opt} value={opt}>{t(opt)}</option>
             ))}
           </select>
         );
@@ -744,7 +748,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
             size={Math.min((field.options || []).length, 5)}
           >
             {(field.options || []).map(opt => (
-              <option key={opt} value={opt}>{opt}</option>
+              <option key={opt} value={opt}>{t(opt)}</option>
             ))}
           </select>
         );
@@ -761,7 +765,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                   checked={value === opt}
                   onChange={(e) => handleChange(field.id, e.target.value)}
                 />
-                <span>{opt}</span>
+                <span>{t(opt)}</span>
               </label>
             ))}
           </div>
@@ -776,7 +780,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
               checked={!!value}
               onChange={(e) => handleChange(field.id, e.target.checked)}
             />
-            <span>{field.placeholder || '동의합니다'}</span>
+            <span>{t(field.placeholder) || t("동의합니다")}</span>
           </label>
         );
 
@@ -791,7 +795,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                   checked={(value || []).includes(opt)}
                   onChange={(e) => handleCheckboxArray(field.id, opt, e.target.checked)}
                 />
-                <span>{opt}</span>
+                <span>{t(opt)}</span>
               </label>
             ))}
           </div>
@@ -875,9 +879,9 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                 onChange={(e) => handleDobChange('year', e.target.value)}
                 className={`w-full border rounded-md p-2 text-gray-900 ${error ? 'border-red-500' : 'border-gray-300'}`}
               >
-                <option value="">년도</option>
+                <option value="">{t("년도")}</option>
                 {years.map(y => (
-                  <option key={y} value={y}>{y}년</option>
+                  <option key={y} value={y}>{y}{t("년")}</option>
                 ))}
               </select>
 
@@ -886,9 +890,9 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                 onChange={(e) => handleDobChange('month', e.target.value)}
                 className={`w-full border rounded-md p-2 text-gray-900 ${error ? 'border-red-500' : 'border-gray-300'}`}
               >
-                <option value="">월</option>
+                <option value="">{en ? "Month" : "월"}</option>
                 {months.map(m => (
-                  <option key={m} value={m}>{m}월</option>
+                  <option key={m} value={m}>{m}{!en && "월"}</option>
                 ))}
               </select>
 
@@ -897,16 +901,16 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                 onChange={(e) => handleDobChange('day', e.target.value)}
                 className={`w-full border rounded-md p-2 text-gray-900 ${error ? 'border-red-500' : 'border-gray-300'}`}
               >
-                <option value="">일</option>
+                <option value="">{t("일")}</option>
                 {days.map(d => (
-                  <option key={d} value={d}>{d}일</option>
+                  <option key={d} value={d}>{d}{!en && "일"}</option>
                 ))}
               </select>
             </div>
 
             {age !== null && (
               <p className="text-sm text-black sm:text-gray-900">
-                만 {age}세 (만 나이 기준)
+                {t("만")} {age}{t("세 (만 나이 기준)")}
               </p>
             )}
           </div>
@@ -924,7 +928,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                   checked={(value || []).includes(date)}
                   onChange={(e) => handleCheckboxArray(field.id, date, e.target.checked)}
                 />
-                <span>{date}</span>
+                <span>{t(date)}</span>
               </label>
             ))}
           </div>
@@ -936,7 +940,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
         return (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-1 text-black sm:text-gray-900">성인<span className="block text-xs font-normal text-black sm:text-gray-500 mt-0.5"><br/></span></label>
+              <label className="block text-sm font-medium mb-1 text-black sm:text-gray-900">{t("성인")}<span className="block text-xs font-normal text-black sm:text-gray-500 mt-0.5"><br/></span></label>
               <input
                 type="number"
                 inputMode="numeric"
@@ -955,8 +959,8 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
             </div>
             <div>
               <label className="block text-sm font-medium mb-1 text-black sm:text-gray-900">
-                만 8~18세
-                <span className="block text-xs font-normal text-black sm:text-gray-500 mt-0.5">(2007~2019년생)</span>
+                {t("만 8~18세")}
+                <span className="block text-xs font-normal text-black sm:text-gray-500 mt-0.5">{t("(2007~2019년생)")}</span>
               </label>
               <input
                 type="number"
@@ -976,8 +980,8 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
             </div>
             <div>
               <label className="block text-sm font-medium mb-1 text-black sm:text-gray-900">
-                만 8세 미만
-                <span className="block text-xs font-normal text-black sm:text-gray-500 mt-0.5">(2020년생 이후)</span>
+                {t("만 8세 미만")}
+                <span className="block text-xs font-normal text-black sm:text-gray-500 mt-0.5">{t("(2020년생 이후)")}</span>
               </label>
               <input
                 type="number"
@@ -1021,15 +1025,15 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
             {dateOptions.length > 0 && (
               <div>
                 <label className="block text-sm font-medium mb-2 text-black sm:text-gray-900">
-                  참석 날짜 선택
+                  {t("참석 날짜 선택")}
                   {field.enableMealOptions && (
-                    <span className="text-xs text-black sm:text-gray-500 ml-2">(필요시 식사 옵션 체크)</span>
+                    <span className="text-xs text-black sm:text-gray-500 ml-2">{t("(필요시 식사 옵션 체크)")}</span>
                   )}
                 </label>
                 <div className="space-y-3 text-black sm:text-gray-900">
                   {dateOptions.map(date => {
                     const isDateSelected = ((formData[dateFieldId] || [])).includes(date);
-                    const mealLabels = field.mealLabels || { noBreakfast: '아침 식사 제외', fasting: '금식' };
+                    const mealLabels = field.mealLabels || { noBreakfast: t("아침 식사 제외"), fasting: t("금식") };
                     const dateMealOptions = mealOptionsData[date] || { noBreakfast: false, fasting: false };
 
                     console.log(`Date ${date}:`, { isDateSelected, dateMealOptions });
@@ -1044,7 +1048,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                             onChange={(e) => handleCheckboxArray(dateFieldId, date, e.target.checked)}
                             className="w-4 h-4"
                           />
-                          <span className="font-medium">{date}</span>
+                          <span className="font-medium">{t(date)}</span>
                         </label>
 
                         {/* 식사 옵션 (날짜가 선택되고 활성화된 경우만) - 모바일: 아래로, 데스크톱: 옆으로 */}
@@ -1082,7 +1086,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                 onChange={() => {}} // onClick으로 처리하므로 빈 함수
                                 className="w-3.5 h-3.5 cursor-pointer"
                               />
-                              <span>{mealLabels.noBreakfast}</span>
+                              <span>{t(mealLabels.noBreakfast)}</span>
                             </label>
                             <label
                               className="flex items-center gap-1.5 text-sm text-black sm:text-gray-700 cursor-pointer"
@@ -1116,7 +1120,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                 onChange={() => {}} // onClick으로 처리하므로 빈 함수
                                 className="w-3.5 h-3.5 cursor-pointer"
                               />
-                              <span>{mealLabels.fasting}</span>
+                              <span>{t(mealLabels.fasting)}</span>
                             </label>
                           </div>
                         )}
@@ -1153,7 +1157,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
             {/* 숙박 날짜 선택 */}
             {accomDateOptions.length > 0 && (
               <div>
-                <label className="block text-sm font-medium mb-2 text-black sm:text-gray-900">숙박 날짜 선택</label>
+                <label className="block text-sm font-medium mb-2 text-black sm:text-gray-900">{t("숙박 날짜 선택")}</label>
                 <div className="space-y-3">
                   {accomDateOptions.map(date => {
                     const isDateSelected = ((formData[accomDateFieldId] || [])).includes(date);
@@ -1166,7 +1170,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                             onChange={(e) => handleCheckboxArray(accomDateFieldId, date, e.target.checked)}
                             className="w-4 h-4"
                           />
-                          <span className="font-medium">{date}</span>
+                          <span className="font-medium">{t(date)}</span>
                         </label>
                       </div>
                     );
@@ -1178,7 +1182,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
             {/* 방 타입 선택 */}
             {accomRoomTypes.length > 0 && (
               <div>
-                <label className="block text-sm font-medium mb-2 text-black sm:text-gray-900">방 타입 선택</label>
+                <label className="block text-sm font-medium mb-2 text-black sm:text-gray-900">{t("방 타입 선택")}</label>
                 <div className="space-y-2 ">
                   {accomRoomTypes.map(roomType => {
                     const currentRoomTypeOption = field.roomTypeOptions?.[roomType];
@@ -1218,7 +1222,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                             handleChange(accomRoomTypeFieldId, e.target.value);
                           }}
                         />
-                        <span>{roomType}</span>
+                        <span>{t(roomType)}</span>
                       </label>
                     );
                   })}
@@ -1229,7 +1233,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
             {/* 방 타입별 추가 옵션 */}
             {selectedRoomType && roomTypeOption && (
               <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
-                <h4 className="font-semibold text-purple-900 mb-3">{selectedRoomType} 추가 정보</h4>
+                <h4 className="font-semibold text-purple-900 mb-3">{t(selectedRoomType)} {t("추가 정보")}</h4>
 
                 {roomTypeOption.type === 'gender' && (() => {
                   const currentData = formData[accomRoomOptionsFieldId] || { male: [], female: [] };
@@ -1237,10 +1241,10 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                   const femaleList = currentData.female || [];
 
                   // 대표자 정보 가져오기
-                  const nameField = formSchema.fields.find(f => f.type === 'text' && f.label.includes('이름'));
+                  const nameField = formSchema.fields.find(f => f.type === 'text' && f.label.includes("이름"));
                   const telField = formSchema.fields.find(f => f.type === 'tel');
-                  const dobField = formSchema.fields.find(f => f.label.includes('나이'));
-                  const representativeName = formData[nameField?.id] || '대표자';
+                  const dobField = formSchema.fields.find(f => f.label.includes("나이"));
+                  const representativeName = formData[nameField?.id] || "대표자";
                   const representativeTel = formData[telField?.id] || '';
                   const representativeAge = formData[dobField?.id]
                     ? String(formData[dobField.id])
@@ -1342,7 +1346,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                       {/* 대표자 본인 성별 선택 */}
                       <div className="bg-yellow-50 border border-yellow-300 rounded-lg p-3">
                         <p className="text-sm text-yellow-800 mb-2">
-                          💡 대표자 본인도 숙박할 경우 성별을 선택해주세요
+                          {t("💡 대표자 본인도 숙박할 경우 성별을 선택해주세요")}
                         </p>
                         <div className="flex gap-4">
                           <label className="flex items-center gap-2 cursor-pointer">
@@ -1353,7 +1357,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                               onChange={() => handleRepresentativeGenderChange('male')}
                               className="w-4 h-4"
                             />
-                            <span className="text-sm font-medium text-black sm:text-gray-900">본인(남)</span>
+                            <span className="text-sm font-medium text-black sm:text-gray-900">{t("본인(남)")}</span>
                           </label>
                           <label className="flex items-center gap-2 cursor-pointer">
                             <input
@@ -1363,7 +1367,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                               onChange={() => handleRepresentativeGenderChange('female')}
                               className="w-4 h-4"
                             />
-                            <span className="text-sm font-medium text-black sm:text-gray-900">본인(여)</span>
+                            <span className="text-sm font-medium text-black sm:text-gray-900">{t("본인(여)")}</span>
                           </label>
                           {representativeGender && (
                             <button
@@ -1371,7 +1375,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                               onClick={() => handleRepresentativeGenderChange(null)}
                               className="text-xs text-red-600 hover:text-red-800 underline"
                             >
-                              선택 해제
+                              {t("선택 해제")}
                             </button>
                           )}
                         </div>
@@ -1380,7 +1384,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                       {/* 남자 인원 */}
                       <div>
                       <div className="flex items-center justify-between mb-2">
-                        <label className="block text-sm font-medium text-black sm:text-gray-900">남자 인원</label>
+                        <label className="block text-sm font-medium text-black sm:text-gray-900">{t("남자 인원")}</label>
                         <button
                           type="button"
                           onClick={() => {
@@ -1394,7 +1398,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                           }}
                           className="text-sm bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
                         >
-                          + 추가
+                          {t("+ 추가")}
                         </button>
                       </div>
                       <div className="space-y-2">
@@ -1405,7 +1409,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                               {/* 모바일: 헤더와 삭제 버튼 */}
                               <div className="flex sm:hidden items-center justify-between mb-2">
                                 <span className="text-sm font-medium text-black sm:text-gray-700">
-                                  남자 {idx + 1} {isRep && '(대표자)'}
+                                  {t("남자")} {idx + 1} {isRep && t("(대표자)")}
                                 </span>
                                 {!isRep && (
                                   <button
@@ -1421,7 +1425,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                     }}
                                     className="text-red-600 hover:text-red-800 text-sm"
                                   >
-                                    삭제
+                                    {t("삭제")}
                                   </button>
                                 )}
                               </div>
@@ -1429,11 +1433,11 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                               {/* PC: 가로 배치, 모바일: 세로 배치 */}
                               <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
                                 <span className="hidden sm:inline text-sm text-gray-900 min-w-[60px]">
-                                  {idx + 1}. {isRep && '(대표자)'}
+                                  {idx + 1}. {isRep && t("(대표자)")}
                                 </span>
                                 <input
                                   type="text"
-                                  placeholder="이름"
+                                  placeholder={t("이름")}
                                   value={person.name || ''}
                                   readOnly={isRep}
                                   onChange={(e) => {
@@ -1450,7 +1454,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                 />
                                 <input
                                   type="number"
-                                  placeholder="나이"
+                                  placeholder={t("나이")}
                                   value={person.age || ''}
                                   readOnly={isRep}
                                   onChange={(e) => {
@@ -1467,7 +1471,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                 />
                                 <input
                                   type="tel"
-                                  placeholder="전화번호 (예: 010-1234-5678)"
+                                  placeholder={t("전화번호 (예: 010-1234-5678)")}
                                   value={person.phone || ''}
                                   readOnly={isRep}
                                   onChange={(e) => {
@@ -1496,7 +1500,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                     }}
                                     className="hidden sm:block text-red-600 hover:text-red-800 text-sm px-2 whitespace-nowrap"
                                   >
-                                    삭제
+                                    {t("삭제")}
                                   </button>
                                 )}
                               </div>
@@ -1509,7 +1513,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                     {/* 여자 인원 */}
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <label className="block text-sm font-medium text-black sm:text-gray-900">여자 인원</label>
+                        <label className="block text-sm font-medium text-black sm:text-gray-900">{t("여자 인원")}</label>
                         <button
                           type="button"
                           onClick={() => {
@@ -1523,7 +1527,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                           }}
                           className="text-sm bg-pink-500 text-white px-3 py-1 rounded hover:bg-pink-600"
                         >
-                          + 추가
+                          {t("+ 추가")}
                         </button>
                       </div>
                       <div className="space-y-2">
@@ -1534,7 +1538,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                               {/* 모바일: 헤더와 삭제 버튼 */}
                               <div className="flex sm:hidden items-center justify-between mb-2">
                                 <span className="text-sm font-medium text-black sm:text-gray-700">
-                                  여자 {idx + 1} {isRep && '(대표자)'}
+                                  {t("여자")} {idx + 1} {isRep && t("(대표자)")}
                                 </span>
                                 {!isRep && (
                                   <button
@@ -1550,7 +1554,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                     }}
                                     className="text-red-600 hover:text-red-800 text-sm"
                                   >
-                                    삭제
+                                    {t("삭제")}
                                   </button>
                                 )}
                               </div>
@@ -1558,11 +1562,11 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                               {/* PC: 가로 배치, 모바일: 세로 배치 */}
                               <div className="flex flex-col sm:flex-row gap-2 sm:items-center ">
                                 <span className="hidden sm:inline text-sm text-gray-900 min-w-[60px]">
-                                  {idx + 1}. {isRep && '(대표자)'}
+                                  {idx + 1}. {isRep && t("(대표자)")}
                                 </span>
                                 <input
                                   type="text"
-                                  placeholder="이름"
+                                  placeholder={t("이름")}
                                   value={person.name || ''}
                                   readOnly={isRep}
                                   onChange={(e) => {
@@ -1579,7 +1583,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                 />
                                 <input
                                   type="number"
-                                  placeholder="나이"
+                                  placeholder={t("나이")}
                                   value={person.age || ''}
                                   readOnly={isRep}
                                   onChange={(e) => {
@@ -1596,7 +1600,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                 />
                                 <input
                                   type="tel"
-                                  placeholder="전화번호 (예: 010-1234-5678)"
+                                  placeholder={t("전화번호 (예: 010-1234-5678)")}
                                   value={person.phone || ''}
                                   readOnly={isRep}
                                   onChange={(e) => {
@@ -1625,7 +1629,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                     }}
                                     className="hidden sm:block text-red-600 hover:text-red-800 text-sm px-2 whitespace-nowrap"
                                   >
-                                    삭제
+                                    {t("삭제")}
                                   </button>
                                 )}
                               </div>
@@ -1643,10 +1647,10 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                   const peopleList = currentData.people || [];
 
                   // 대표자 정보 가져오기
-                  const nameField = formSchema.fields.find(f => f.type === 'text' && f.label.includes('이름'));
+                  const nameField = formSchema.fields.find(f => f.type === 'text' && f.label.includes("이름"));
                   const telField = formSchema.fields.find(f => f.type === 'tel');
-                  const dobField = formSchema.fields.find(f => f.label.includes('나이'));
-                  const representativeName = formData[nameField?.id] || '대표자';
+                  const dobField = formSchema.fields.find(f => f.label.includes("나이"));
+                  const representativeName = formData[nameField?.id] || "대표자";
                   const representativeTel = formData[telField?.id] || '';
                   const representativeAge = formData[dobField?.id]
                     ? String(formData[dobField.id])
@@ -1711,7 +1715,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                       {/* 함께 숙박할 인원 */}
                       <div>
                         <div className="flex items-center justify-between mb-2">
-                          <label className="block text-sm font-medium text-black sm:text-gray-900">함께 숙박할 인원</label>
+                          <label className="block text-sm font-medium text-black sm:text-gray-900">{t("함께 숙박할 인원")}</label>
                           <button
                             type="button"
                             onClick={() => {
@@ -1725,7 +1729,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                             }}
                             className="text-sm bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
                           >
-                            + 추가
+                            {t("+ 추가")}
                           </button>
                         </div>
                         <div className="space-y-2">
@@ -1736,7 +1740,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                 {/* 모바일: 헤더와 삭제 버튼 */}
                                 <div className="flex sm:hidden items-center justify-between mb-2">
                                   <span className="text-sm font-medium text-black sm:text-gray-700">
-                                    {isRep ? '본인' : `인원 ${idx}`}
+                                    {isRep ? t("본인") : en ? `Guest ${idx}` : `인원 ${idx}`}
                                   </span>
                                   {!isRep && (
                                     <button
@@ -1752,7 +1756,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                       }}
                                       className="text-red-600 hover:text-red-800 text-sm"
                                     >
-                                      삭제
+                                      {t("삭제")}
                                     </button>
                                   )}
                                 </div>
@@ -1760,11 +1764,11 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                 {/* PC: 가로 배치, 모바일: 세로 배치 */}
                                 <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
                                   <span className="hidden sm:inline text-sm text-gray-900 min-w-[60px]">
-                                    {isRep ? '본인' : `${idx}.`}
+                                    {isRep ? t("본인") : `${idx}.`}
                                   </span>
                                   <input
                                     type="text"
-                                    placeholder="이름"
+                                    placeholder={t("이름")}
                                     value={person.name || ''}
                                     readOnly={isRep}
                                     onChange={(e) => {
@@ -1781,7 +1785,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                   />
                                   <input
                                     type="number"
-                                    placeholder="나이"
+                                    placeholder={t("나이")}
                                     value={person.age || ''}
                                     readOnly={isRep}
                                     onChange={(e) => {
@@ -1798,7 +1802,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                   />
                                   <input
                                     type="tel"
-                                    placeholder="전화번호 (예: 010-1234-5678)"
+                                    placeholder={t("전화번호 (예: 010-1234-5678)")}
                                     value={person.phone || ''}
                                     readOnly={isRep}
                                     onChange={(e) => {
@@ -1827,7 +1831,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                                       }}
                                       className="hidden sm:block text-red-600 hover:text-red-800 text-sm px-2 whitespace-nowrap"
                                     >
-                                      삭제
+                                      {t("삭제")}
                                     </button>
                                   )}
                                 </div>
@@ -1859,7 +1863,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
         );
 
       default:
-        return <p className="text-black sm:text-gray-500 text-sm">알 수 없는 필드 타입: {field.type}</p>;
+        return <p className="text-black sm:text-gray-500 text-sm">{t("알 수 없는 필드 타입:")} {field.type}</p>;
     }
   };
 
@@ -1884,7 +1888,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
 
     formSchema.fields.forEach(field => {
       // 이름
-      if (field.type === 'text' && (field.label.includes('이름') || field.label.includes('성명'))) {
+      if (field.type === 'text' && (field.label.includes("이름") || field.label.includes("성명"))) {
         info.name = formData[field.id] || '';
       }
       // 전화번호
@@ -2045,7 +2049,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
         {formSchema.fields.map(field => (
           <div key={field.id}>
             <label htmlFor={field.id} className="block text-sm font-medium mb-2 text-black sm:text-gray-900">
-              {field.label}
+              {t(field.label)}
               {field.required && <span className="text-red-600 ml-1">*</span>}
             </label>
             {renderField(field)}
@@ -2059,7 +2063,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
           type="submit"
           className="w-full bg-blue-600 text-white py-3 rounded-md hover:bg-blue-700 font-medium"
         >
-          {submitButtonText}
+          {t(submitButtonText)}
         </button>
       </form>
 
@@ -2067,35 +2071,35 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
       {showConfirmModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
-            <h2 className="text-xl font-bold text-gray-900 mb-4">등록 정보 확인</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-4">{t("등록 정보 확인")}</h2>
 
             <div className="space-y-3 mb-6">
               <div className="flex justify-between border-b pb-2">
-                <span className="font-medium text-gray-700">이름</span>
+                <span className="font-medium text-gray-700">{t("이름")}</span>
                 <span className="text-gray-900">{confirmInfo.name}</span>
               </div>
 
               <div className="flex justify-between border-b pb-2">
-                <span className="font-medium text-gray-700">전화번호</span>
+                <span className="font-medium text-gray-700">{t("전화번호")}</span>
                 <span className="text-gray-900">{confirmInfo.phone}</span>
               </div>
 
               {totalPeople > 1 && (
                 <div className="border-b pb-2">
                   <div className="flex justify-between mb-1">
-                    <span className="font-medium text-gray-700">총 인원</span>
-                    <span className="text-gray-900">{totalPeople}명</span>
+                    <span className="font-medium text-gray-700">{t("총 인원")}</span>
+                    <span className="text-gray-900">{totalPeople}{t("명")}</span>
                   </div>
                   <div className="text-sm text-gray-900 space-y-1 ml-4">
-                    <div>본인 1명</div>
+                    <div>{t("본인 1명")}</div>
                     {confirmInfo.extraPeople.adult > 0 && (
-                      <div>성인 {confirmInfo.extraPeople.adult}명</div>
+                      <div>{t("성인")} {confirmInfo.extraPeople.adult}{t("명")}</div>
                     )}
                     {confirmInfo.extraPeople.minor8plus > 0 && (
-                      <div>만 8~18세 {confirmInfo.extraPeople.minor8plus}명</div>
+                      <div>{t("만 8~18세")} {confirmInfo.extraPeople.minor8plus}{t("명")}</div>
                     )}
                     {confirmInfo.extraPeople.minorUnder8 > 0 && (
-                      <div>만 8세 미만 {confirmInfo.extraPeople.minorUnder8}명</div>
+                      <div>{t("만 8세 미만")} {confirmInfo.extraPeople.minorUnder8}{t("명")}</div>
                     )}
                   </div>
                 </div>
@@ -2103,9 +2107,9 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
 
               {(confirmInfo.paymentAmount > 0 || confirmInfo.isFreePayment) && (
                 <div className="flex justify-between border-b pb-2">
-                  <span className="font-medium text-gray-700">참가비</span>
+                  <span className="font-medium text-gray-700">{t("참가비")}</span>
                   <span className="text-gray-900">
-                    {confirmInfo.isFreePayment ? '무료' : `${confirmInfo.paymentAmount.toLocaleString()}원`}
+                    {confirmInfo.isFreePayment ? t("무료") : `${confirmInfo.paymentAmount.toLocaleString()}${t("원")}`}
                   </span>
                 </div>
               )}
@@ -2113,18 +2117,18 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
               {(confirmInfo.accommodationAmount > 0 || confirmInfo.isFreeAccommodation) && (
                 <div className="border-b pb-2">
                   <div className="flex justify-between mb-1">
-                    <span className="font-medium text-gray-700">숙박비</span>
+                    <span className="font-medium text-gray-700">{t("숙박비")}</span>
                     <span className="text-gray-900">
-                      {confirmInfo.isFreeAccommodation ? '무료' : `${confirmInfo.accommodationAmount.toLocaleString()}원`}
+                      {confirmInfo.isFreeAccommodation ? t("무료") : `${confirmInfo.accommodationAmount.toLocaleString()}${t("원")}`}
                     </span>
                   </div>
                   {confirmInfo.accommodationDetails.roomType && (
                     <div className="text-sm text-gray-900 space-y-1 ml-4">
-                      <div>방 타입: {confirmInfo.accommodationDetails.roomType}</div>
-                      <div>1박 요금: {confirmInfo.isFreeAccommodation ? '무료' : `${confirmInfo.accommodationDetails.pricePerNight.toLocaleString()}원`}</div>
-                      <div>숙박 일수: {confirmInfo.accommodationDetails.nights}박</div>
+                      <div>{t("방 타입:")} {t(confirmInfo.accommodationDetails.roomType)}</div>
+                      <div>{t("1박 요금:")} {confirmInfo.isFreeAccommodation ? t("무료") : `${confirmInfo.accommodationDetails.pricePerNight.toLocaleString()}${t("원")}`}</div>
+                      <div>{t("숙박 일수:")} {confirmInfo.accommodationDetails.nights}{t("박")}</div>
                       {confirmInfo.accommodationDetails.people > 1 && (
-                        <div>인원: {confirmInfo.accommodationDetails.people}명</div>
+                        <div>{t("인원:")} {confirmInfo.accommodationDetails.people}{t("명")}</div>
                       )}
                     </div>
                   )}
@@ -2132,11 +2136,11 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
               )}
 
               <div className="flex justify-between pt-2">
-                <span className="font-bold text-gray-900 text-lg">총 금액</span>
+                <span className="font-bold text-gray-900 text-lg">{t("총 금액")}</span>
                 <span className="font-bold text-blue-600 text-lg">
                   {confirmInfo.totalAmount === 0 && (confirmInfo.isFreePayment || confirmInfo.isFreeAccommodation)
-                    ? '무료'
-                    : `${confirmInfo.totalAmount.toLocaleString()}원`}
+                    ? t("무료")
+                    : `${confirmInfo.totalAmount.toLocaleString()}${t("원")}`}
                 </span>
               </div>
             </div>
@@ -2146,13 +2150,13 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                 onClick={() => setShowConfirmModal(false)}
                 className="flex-1 bg-gray-200 text-gray-700 py-2 rounded-md hover:bg-gray-300 font-medium"
               >
-                취소
+                {t("취소")}
               </button>
               <button
                 onClick={handleConfirmSubmit}
                 className="flex-1 bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 font-medium"
               >
-                확인
+                {t("확인")}
               </button>
             </div>
           </div>
@@ -2165,30 +2169,30 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
           <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
             {/* 헤더 */}
             <div className="bg-gradient-to-r from-orange-500 to-red-500 px-6 py-4">
-              <h2 className="text-xl font-bold text-white">⚠️ 가족실 신청 조건</h2>
+              <h2 className="text-xl font-bold text-white">{t("⚠️ 가족실 신청 조건")}</h2>
             </div>
 
             {/* 내용 */}
             <div className="px-6 py-6">
               <p className="text-gray-800 text-base leading-relaxed mb-4">
-                가족실은 다음 두 가지 조건을 충족할 때만 신청 가능합니다:
+                {t("가족실은 다음 두 가지 조건을 충족할 때만 신청 가능합니다:")}
               </p>
 
               <div className="bg-orange-50 border-2 border-orange-200 rounded-lg p-4 mb-4">
                 <ul className="space-y-2">
                   <li className="flex items-start gap-2">
                     <span className="text-orange-600 font-bold mt-0.5">1.</span>
-                    <span className="text-gray-800 font-medium">3인 이상일 때</span>
+                    <span className="text-gray-800 font-medium">{t("3인 이상일 때")}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-orange-600 font-bold mt-0.5">2.</span>
-                    <span className="text-gray-800 font-medium">4세 미만 영유아 포함일 때</span>
+                    <span className="text-gray-800 font-medium">{t("4세 미만 영유아 포함일 때")}</span>
                   </li>
                 </ul>
               </div>
 
               <p className="text-gray-700 text-sm">
-                가족실을 신청하시겠습니까?
+                {t("가족실을 신청하시겠습니까?")}
               </p>
             </div>
 
@@ -2202,7 +2206,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                   }}
                   className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold px-4 py-3 rounded-lg transition"
                 >
-                  취소
+                  {t("취소")}
                 </button>
                 <button
                   onClick={() => {
@@ -2214,7 +2218,7 @@ export default function DynamicForm({ formSchema, settings, onSubmit, submitButt
                   }}
                   className="flex-1 bg-orange-600 hover:bg-orange-700 text-white font-semibold px-4 py-3 rounded-lg transition shadow-sm"
                 >
-                  신청하기
+                  {t("신청하기")}
                 </button>
               </div>
             </div>

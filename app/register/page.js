@@ -1,5 +1,6 @@
 import { permanentRedirect } from 'next/navigation';
 
-export default function LegacyRegisterPage() {
-  permanentRedirect('/gathering/registration');
+export default async function LegacyRegisterPage({ searchParams }) {
+  const { lang } = await searchParams;
+  permanentRedirect('/gathering/registration' + (lang === 'ko' || lang === 'en' ? `?lang=${lang}` : ''));
 }

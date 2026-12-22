@@ -1,9 +1,11 @@
 "use client";
 
+import { useLanguage } from '@/components/LanguageProvider';
 import { useState } from "react";
 import DynamicForm from "@/components/DynamicForm";
 
 export default function LookupPage() {
+  const { t, en } = useLanguage();
   const [form, setForm] = useState({ name: "", phone: "" });
   const [loading, setLoading] = useState(false);
   const [registrations, setRegistrations] = useState([]);
@@ -50,9 +52,9 @@ export default function LookupPage() {
         setRegistrations(data.registrations);
         setSettings(data.settings);
       }
-      else setError("해당 정보와 일치하는 등록 내역이 없습니다.");
+      else setError(t("해당 정보와 일치하는 등록 내역이 없습니다."));
     } catch (err) {
-      setError(err.message || "조회 중 오류가 발생했습니다.");
+      setError((!en && err.message) || t("조회 중 오류가 발생했습니다."));
     } finally {
       setLoading(false);
     }
@@ -62,11 +64,11 @@ export default function LookupPage() {
   const getFieldLabel = (fieldId, formFields) => {
     // 특정 필드 ID에 대한 커스텀 라벨
     if (fieldId === 'field_1760381312998') {
-      return '생년월일';
+      return t("생년월일");
     }
 
     const field = formFields?.find(f => f.id === fieldId);
-    return field?.label || fieldId;
+    return t(field?.label) || fieldId;
   };
 
   const handleEdit = () => {
@@ -94,7 +96,7 @@ export default function LookupPage() {
   };
 
   const handleDelete = async () => {
-    if (!confirm("정말 삭제하시겠습니까?")) return;
+    if (!confirm(t("정말 삭제하시겠습니까?"))) return;
 
     const participant = registrations[selectedIndex];
     setLoading(true);
@@ -110,13 +112,13 @@ export default function LookupPage() {
         }),
       });
       if (!res.ok) throw new Error(await res.text());
-      alert("삭제되었습니다.");
+      alert(t("삭제되었습니다."));
       // 삭제 후 다시 조회
       setRegistrations([]);
       setSelectedIndex(0);
       setForm({ name: "", phone: "" });
     } catch (err) {
-      setError(err.message || "삭제 중 오류가 발생했습니다.");
+      setError((!en && err.message) || t("삭제 중 오류가 발생했습니다."));
     } finally {
       setLoading(false);
     }
@@ -176,7 +178,7 @@ export default function LookupPage() {
         throw new Error(errorText);
       }
 
-      alert("수정되었습니다.");
+      alert(t("수정되었습니다."));
       setEditMode(false);
 
       // 수정 후 다시 조회
@@ -187,7 +189,7 @@ export default function LookupPage() {
       });
 
       if (!updatedRes.ok) {
-        throw new Error("다시 조회하는 중 오류가 발생했습니다.");
+        throw new Error(t("다시 조회하는 중 오류가 발생했습니다."));
       }
 
       const updatedData = await updatedRes.json();
@@ -205,9 +207,9 @@ export default function LookupPage() {
         setSelectedIndex(updatedIndex);
       }
     } catch (err) {
-      console.error("수정 오류:", err);
-      setError(err.message || "수정 중 오류가 발생했습니다.");
-      alert(`수정 실패: ${err.message || "알 수 없는 오류"}`);
+      console.error(t("수정 오류:"), err);
+      setError((!en && err.message) || t("수정 중 오류가 발생했습니다."));
+      alert(en ? t("수정 중 오류가 발생했습니다.") : `수정 실패: ${err.message || t("알 수 없는 오류")}`);
     } finally {
       setLoading(false);
     }
@@ -218,12 +220,12 @@ export default function LookupPage() {
     return (
       <section className="max-w-3xl mx-auto px-4 py-12">
         <div className="flex items-center justify-between mb-8">
-          <h1 className="text-3xl font-bold">등록 정보 수정</h1>
+          <h1 className="text-3xl font-bold">{t("등록 정보 수정")}</h1>
           <button
             onClick={() => setEditMode(false)}
             className="text-gray-600 hover:text-gray-800"
           >
-            ← 뒤로
+            {t("← 뒤로")}
           </button>
         </div>
 
@@ -236,7 +238,7 @@ export default function LookupPage() {
             }}
             settings={settings}
             onSubmit={handleUpdate}
-            submitButtonText={loading ? "수정 중..." : "수정하기"}
+            submitButtonText={loading ? t("수정 중...") : t("수정하기")}
             initialData={editData}
           />
         </div>
@@ -245,8 +247,8 @@ export default function LookupPage() {
   }
 
   return (
-    <section className="max-w-3xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-center mb-8 text-black sm:text-gray-900">등록 현황 조회</h1>
+    <section className="max-w-3xl mx-auto px-4 py-12 break-words">
+      <h1 className="text-3xl font-bold text-center mb-8 text-black sm:text-gray-900">{t("등록 현황 조회")}</h1>
 
       {/* 입력 폼 */}
       <form
@@ -255,30 +257,32 @@ export default function LookupPage() {
       >
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            이름
+            {t("이름")}
           </label>
           <input
             type="text"
+            aria-label={t("이름")}
             name="name"
             value={form.name}
             onChange={onChange}
             required
             className="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-blue-500 text-black sm:text-gray-900"
-            placeholder="이름을 입력하세요"
+            placeholder={t("이름을 입력하세요")}
           />
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            전화번호
+            {t("전화번호")}
           </label>
           <input
             type="text"
+            aria-label={t("전화번호")}
             name="phone"
             value={form.phone}
             onChange={onChange}
             required
             className="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-blue-500 text-black sm:text-gray-900"
-            placeholder="예: 010-1234-5678"
+            placeholder={t("예: 010-1234-5678")}
           />
         </div>
         <button
@@ -286,7 +290,7 @@ export default function LookupPage() {
           disabled={loading}
           className="w-full bg-blue-600 text-white font-semibold py-2 rounded-md hover:bg-blue-700 disabled:opacity-50"
         >
-          {loading ? "조회 중..." : "조회하기"}
+          {loading ? t("조회 중...") : t("조회하기")}
         </button>
       </form>
 
@@ -301,7 +305,7 @@ export default function LookupPage() {
             {/* 등록 폼 선택 탭 (여러 개인 경우만 표시) */}
             {registrations.length > 1 && (
               <div className="mb-6 bg-white shadow rounded-lg p-2">
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   {registrations.map((reg, index) => (
                     <button
                       key={index}
@@ -312,7 +316,7 @@ export default function LookupPage() {
                           : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                       }`}
                     >
-                      {reg.formName}
+                      {t(reg.formName)}
                     </button>
                   ))}
                 </div>
@@ -322,12 +326,12 @@ export default function LookupPage() {
             {/* 선택된 등록 정보 표시 */}
             {registrations[selectedIndex] && (() => {
               const participant = registrations[selectedIndex];
-              const isAccommodation = participant.formName?.toLowerCase().includes('숙박');
+              const isAccommodation = participant.formName?.toLowerCase().includes("숙박");
 
               return (
                 <div className="bg-white shadow-lg rounded-xl border border-gray-200 p-6">
                   <h2 className="text-xl font-bold text-blue-600 mb-4">
-                    {participant.formName} 등록 정보
+                    {t(participant.formName)} {t("등록 정보")}
                   </h2>
 
                   <div className="space-y-4">
@@ -371,12 +375,16 @@ export default function LookupPage() {
                         if (!value || (typeof value === 'object' && Object.keys(value).length === 0)) return null;
 
                         const label = getFieldLabel(key, participant.formFields);
+                        const field = participant.formFields?.find(f => f.id === key);
+                        // Never translate names or other free-form responses.
+                        const display = option => field?.options?.includes(option) ? t(option) : option;
 
                         return (
                           <div key={key} className="grid grid-cols-3 gap-4">
                             <p className="font-semibold text-gray-700">{label}</p>
                             <p className="col-span-2 text-gray-900">
-                              {typeof value === 'object' ? JSON.stringify(value, null, 2) : String(value)}
+                              {Array.isArray(value) ? value.map(display).join(', ') :
+                                typeof value === 'object' ? JSON.stringify(value, null, 2) : String(display(value))}
                             </p>
                           </div>
                         );
@@ -384,24 +392,24 @@ export default function LookupPage() {
 
                     {/* 등록일 */}
                     <div className="grid grid-cols-3 gap-4">
-                      <p className="font-semibold text-gray-700">등록일</p>
+                      <p className="font-semibold text-gray-700">{t("등록일")}</p>
                       <p className="col-span-2 text-gray-900">{participant.registeredAt || '-'}</p>
                     </div>
 
                     {/* 결제 상태 */}
                     <div className="grid grid-cols-3 gap-4">
-                      <p className="font-semibold text-gray-700">결제 상태</p>
+                      <p className="font-semibold text-gray-700">{t("결제 상태")}</p>
                       <p className={`col-span-2 font-semibold ${
                         participant.paymentStatus === "paid" ? "text-green-600" : "text-red-600"
                       }`}>
-                        {participant.paymentStatus === "paid" ? "납부완료" : "미납"}
+                        {participant.paymentStatus === "paid" ? t("납부완료") : t("미납")}
                       </p>
                     </div>
 
                     {/* 입금 날짜 */}
                     {participant.paidAt && (
                       <div className="grid grid-cols-3 gap-4">
-                        <p className="font-semibold text-gray-700">입금 날짜</p>
+                        <p className="font-semibold text-gray-700">{t("입금 날짜")}</p>
                         <p className="col-span-2 text-gray-900">{participant.paidAt}</p>
                       </div>
                     )}
@@ -409,7 +417,7 @@ export default function LookupPage() {
                     {/* 대표 등록자 */}
                     {participant.representativeName && (
                       <div className="grid grid-cols-3 gap-4">
-                        <p className="font-semibold text-gray-700">대표 등록자</p>
+                        <p className="font-semibold text-gray-700">{t("대표 등록자")}</p>
                         <p className="col-span-2 text-gray-900">{participant.representativeName}</p>
                       </div>
                     )}
@@ -417,20 +425,20 @@ export default function LookupPage() {
                     {/* 총 등록 인원 (그룹 인원) */}
                     {participant.totalGroupMembers && (
                       <div className="grid grid-cols-3 gap-4">
-                        <p className="font-semibold text-gray-700">총 등록 인원</p>
-                        <p className="col-span-2 text-gray-900">{participant.totalGroupMembers}명</p>
+                        <p className="font-semibold text-gray-700">{t("총 등록 인원")}</p>
+                        <p className="col-span-2 text-gray-900">{participant.totalGroupMembers}{t("명")}</p>
                       </div>
                     )}
 
                     {/* 총 인원 */}
                     {participant.totalPeople && (
                       <div className="grid grid-cols-3 gap-4">
-                        <p className="font-semibold text-gray-700">총 인원</p>
+                        <p className="font-semibold text-gray-700">{t("총 인원")}</p>
                         <p className="col-span-2 text-gray-900">
-                          {participant.totalPeople}명
+                          {participant.totalPeople}{t("명")}
                           {participant.extraCounts && (
                             <span className="text-sm text-gray-600">
-                              {` (성인 ${participant.extraCounts.adult || 0}, 만8-18세 ${participant.extraCounts.minor8plus || 0}, 만8세 미만 ${participant.extraCounts.minorUnder8 || 0})`}
+                              {en ? ` (adults: ${participant.extraCounts.adult || 0}, ages 8–18: ${participant.extraCounts.minor8plus || 0}, under 8: ${participant.extraCounts.minorUnder8 || 0})` : ` (성인 ${participant.extraCounts.adult || 0}, 만8-18세 ${participant.extraCounts.minor8plus || 0}, 만8세 미만 ${participant.extraCounts.minorUnder8 || 0})`}
                             </span>
                           )}
                         </p>
@@ -440,12 +448,12 @@ export default function LookupPage() {
                     {/* 참가 일정 */}
                     {(participant.isPartial !== undefined) && (
                       <div className="grid grid-cols-3 gap-4">
-                        <p className="font-semibold text-gray-700">참가 일정</p>
+                        <p className="font-semibold text-gray-700">{t("참가 일정")}</p>
                         <div className="col-span-2 text-gray-900">
                           <p>
                             {participant.isPartial
-                              ? participant.partialDates?.join(", ") || "선택한 날짜"
-                              : "전체 참석"}
+                              ? participant.partialDates?.map(t).join(", ") || t("선택한 날짜")
+                              : t("전체 참석")}
                           </p>
 
                           {/* 식사 옵션 표시 */}
@@ -458,19 +466,19 @@ export default function LookupPage() {
 
                             if (!mealOptions || Object.keys(mealOptions).length === 0) return null;
 
-                            const mealLabels = paymentField.mealLabels || { noBreakfast: '아침 식사 제외', fasting: '금식' };
+                            const mealLabels = paymentField.mealLabels || { noBreakfast: t("아침 식사 제외"), fasting: t("금식") };
 
                             return (
                               <div className="mt-2 pl-4 border-l-2 border-gray-300">
-                                <p className="text-sm font-medium text-gray-600 mb-1">식사 옵션:</p>
+                                <p className="text-sm font-medium text-gray-600 mb-1">{t("식사 옵션:")}</p>
                                 {Object.entries(mealOptions).map(([date, options]) => {
                                   if (!options.noBreakfast && !options.fasting) return null;
 
                                   return (
                                     <div key={date} className="text-sm text-gray-700">
-                                      <span className="font-medium">{date}:</span>{' '}
-                                      {options.noBreakfast && mealLabels.noBreakfast}
-                                      {options.fasting && mealLabels.fasting}
+                                      <span className="font-medium">{t(date)}:</span>{' '}
+                                      {options.noBreakfast && t(mealLabels.noBreakfast)}
+                                      {options.fasting && t(mealLabels.fasting)}
                                     </div>
                                   );
                                 })}
@@ -484,12 +492,12 @@ export default function LookupPage() {
                     {/* 숙박 정보 */}
                     {participant.roomType && (
                       <div className="grid grid-cols-3 gap-4">
-                        <p className="font-semibold text-gray-700">숙박 정보</p>
+                        <p className="font-semibold text-gray-700">{t("숙박 정보")}</p>
                         <div className="col-span-2 text-gray-900">
-                          <p>방 타입: {participant.roomType}</p>
+                          <p>{t("방 타입:")} {t(participant.roomType)}</p>
                           {participant.accommodationDates && participant.accommodationDates.length > 0 && (
                             <p className="text-sm text-gray-900">
-                              숙박 날짜: {participant.accommodationDates.join(", ")}
+                              {t("숙박 날짜:")} {participant.accommodationDates.map(t).join(", ")}
                             </p>
                           )}
                         </div>
@@ -499,12 +507,12 @@ export default function LookupPage() {
                     {/* 방 배정 (숙박 등록만 표시) */}
                     {isAccommodation && (
                       <div className="grid grid-cols-3 gap-4">
-                        <p className="font-semibold text-gray-700">방 배정</p>
+                        <p className="font-semibold text-gray-700">{t("방 배정")}</p>
                         <p className="col-span-2 text-gray-900">
-                          {participant.roomName || "미배정"}
+                          {participant.roomName || t("미배정")}
                           {!participant.roomName && (
                             <span className="block text-xs text-gray-500 mt-1">
-                              방 배정은 집회 현장에서 배정됩니다.
+                              {t("방 배정은 집회 현장에서 배정됩니다.")}
                             </span>
                           )}
                         </p>
@@ -514,31 +522,31 @@ export default function LookupPage() {
                     {/* 금액 안내 */}
                     {participant.amount && (
                       <div className="col-span-3 mt-4 pt-4 border-t border-gray-200">
-                        <p className="font-semibold text-gray-700 mb-3">금액 안내</p>
+                        <p className="font-semibold text-gray-700 mb-3">{t("금액 안내")}</p>
                         <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 space-y-2 text-sm">
                           <div className="font-bold text-blue-600 text-lg">
-                            총 금액: {
+                            {t("총 금액:")} {
                               participant.amount.total === 0 && (participant.isFreePayment || participant.isFreeAccommodation)
-                                ? '무료'
-                                : `${participant.amount.total?.toLocaleString() || 0}원`
+                                ? t("무료")
+                                : `${participant.amount.total?.toLocaleString() || 0}${t("원")}`
                             }
                           </div>
 
                           {participant.amount.total > 0 && (
                             <div className="mt-4 pt-3 border-t border-gray-300">
-                              <p className="font-semibold text-gray-700 mb-2">입금 계좌</p>
-                              <p className="font-medium text-black sm:text-gray-900">752601-04-331363 (국민은행)</p>
-                              <p className="text-xs text-gray-600">예금주: 황금종교회(어게인1907평양대부흥)</p>
+                              <p className="font-semibold text-gray-700 mb-2">{t("입금 계좌")}</p>
+                              <p className="font-medium text-black sm:text-gray-900">{t("752601-04-331363 (국민은행)")}</p>
+                              <p className="text-xs text-gray-600">{t("예금주: 황금종교회(어게인1907평양대부흥)")}</p>
                               <p className="text-xs text-gray-500 mt-2">
-                                * 입금자명은 &apos;전화번호 뒷자리+성명&apos;으로 부탁드립니다.
+                                {t("* 입금자명은 '전화번호 뒷자리+성명'으로 부탁드립니다.")}
                               </p>
                               <p className="text-xs text-gray-500 mt-2">
-                                * 결제 상태는 입금 확인 후 변경 되며 2~3일 정도 소요됩니다.
+                                {t("* 결제 상태는 입금 확인 후 변경 되며 2~3일 정도 소요됩니다.")}
 
                               </p>
                               {participant.representativeName && (
                                 <p className="text-xs text-gray-500 mt-1">
-                                  * 대표 등록자({participant.representativeName})가 입금하면 함께 입금 완료 처리됩니다.
+                                  {t("* 대표 등록자(")}{participant.representativeName}{t(")가 입금하면 함께 입금 완료 처리됩니다.")}
                                 </p>
                               )}
                             </div>
@@ -554,13 +562,13 @@ export default function LookupPage() {
                       onClick={handleEdit}
                       className="flex-1 bg-blue-600 text-white font-semibold py-3 rounded-md hover:bg-blue-700"
                     >
-                      수정하기
+                      {t("수정하기")}
                     </button>
                     <button
                       onClick={handleDelete}
                       className="flex-1 bg-red-600 text-white font-semibold py-3 rounded-md hover:bg-red-700"
                     >
-                      삭제하기
+                      {t("삭제하기")}
                     </button>
                   </div>
                 </div>

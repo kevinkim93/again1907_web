@@ -1,25 +1,27 @@
 'use client';
 
+import { LanguageSwitcher, useLanguage } from '@/components/LanguageProvider';
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 
 export default function LegacySiteShell({ children }) {
+  const { t, en, href: local } = useLanguage();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [donationOpen, setDonationOpen] = useState(false);
 
   const navItems = [
-    { name: "홈", href: "/" },
-    { name: "부흥의 역사", href: "/history" },
-    { name: "등록", href: "/register" },
-    { name: "일정", href: "/schedule" },
+    { name: t("홈"), href: "/" },
+    { name: t("부흥의 역사"), href: "/history" },
+    { name: t("등록"), href: "/register" },
+    { name: t("일정"), href: "/schedule" },
     { name: "FAQ", href: "/faq" },
-    { name: "등록조회", href: "/lookup" },
+    { name: t("등록조회"), href: "/lookup" },
   ];
 
-  if (pathname === "/" || pathname === "/history" || pathname.startsWith("/gathering/")) return children;
+  if (pathname === "/" || pathname === "/invite" || pathname === "/history" || pathname.startsWith("/gathering/")) return children;
 
   return (
       <div className="min-h-screen flex flex-col bg-gray-50">
@@ -28,7 +30,7 @@ export default function LegacySiteShell({ children }) {
           <div className="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
             {/* 로고 */}
             <div>
-              <Link href="/">
+              <Link href={local("/")}>
                 <Image
                   src="/images/again_logo.png"
                   alt="Again 1907"
@@ -41,12 +43,12 @@ export default function LegacySiteShell({ children }) {
             </div>
 
             {/* 데스크톱 메뉴 */}
-            <nav className="hidden md:block">
-              <ul className="flex space-x-8 text-sm font-medium text-white">
+            <nav className="hidden lg:block">
+              <ul className="flex space-x-5 text-sm font-medium text-white">
                 {navItems.map((item) => (
                   <li key={item.name}>
                     <Link
-                      href={item.href}
+                      href={local(item.href)}
                       className="hover:text-gray-300 transition-colors"
                     >
                       {item.name}
@@ -56,11 +58,13 @@ export default function LegacySiteShell({ children }) {
               </ul>
             </nav>
 
+            {!pathname.startsWith("/admin") && <LanguageSwitcher />}
             {/* 모바일 햄버거 버튼 */}
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden text-white focus:outline-none"
-              aria-label="메뉴 열기"
+              className="lg:hidden text-white focus:outline-none"
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? t("메뉴 닫기") : t("메뉴 열기")}
             >
               <svg
                 className="w-6 h-6 transition-transform duration-300"
@@ -82,11 +86,11 @@ export default function LegacySiteShell({ children }) {
 
         {/* 모바일 메뉴 오버레이 */}
         {menuOpen && (
-          <div className="fixed inset-0 bg-black z-40 md:hidden">
+          <div className="fixed inset-0 bg-black z-40 lg:hidden">
             {/* 헤더 영역 (로고 + X버튼) */}
             <div className="h-16 flex items-center justify-between px-6">
               <div>
-                <Link href="/" onClick={() => setMenuOpen(false)}>
+                <Link href={local("/")} onClick={() => setMenuOpen(false)}>
                   <Image
                     src="/images/again_logo.png"
                     alt="Again 1907"
@@ -99,7 +103,7 @@ export default function LegacySiteShell({ children }) {
               <button
                 onClick={() => setMenuOpen(false)}
                 className="text-white focus:outline-none"
-                aria-label="메뉴 닫기"
+                aria-label={t("메뉴 닫기")}
               >
                 <svg
                   className="w-6 h-6"
@@ -129,7 +133,7 @@ export default function LegacySiteShell({ children }) {
                     }}
                   >
                     <Link
-                      href={item.href}
+                      href={local(item.href)}
                       onClick={() => setMenuOpen(false)}
                       className="block text-white text-lg font-medium hover:text-gray-300 transition-colors"
                     >
@@ -152,7 +156,7 @@ export default function LegacySiteShell({ children }) {
           rel="noopener noreferrer"
           className="fixed bottom-24 right-6 bg-yellow-400 text-gray-900 px-6 py-3 rounded-full shadow-lg hover:bg-yellow-500 transition-all font-semibold text-sm z-50"
         >
-          채팅<br/>문의
+          {t("채팅")}<br/>{t("문의")}
         </a>
 
         {/* 후원하기 플로팅 버튼 */}
@@ -161,18 +165,18 @@ export default function LegacySiteShell({ children }) {
             onClick={() => setDonationOpen(true)}
             className="fixed bottom-6 right-6 bg-red-600 text-white px-6 py-3 rounded-full shadow-lg hover:bg-red-700 transition-all font-semibold text-sm z-50"
           >
-            후원<br/>문의
+            {en ? "Giving" : <>후원<br/>문의</>}
           </button>
         )}
 
         {/* 후원 정보 카드 */}
         {donationOpen && (
-          <div className="fixed bottom-6 right-6 bg-white rounded-lg shadow-2xl p-6 max-w-sm z-50 animate-fadeIn">
+          <div className="fixed bottom-6 right-6 bg-white rounded-lg shadow-2xl p-6 max-w-sm left-6 ml-auto z-50 animate-fadeIn">
             <div className="flex justify-between items-start mb-4">
               <button
                 onClick={() => setDonationOpen(false)}
                 className="text-gray-400 hover:text-gray-600"
-                aria-label="닫기"
+                aria-label={t("닫기")}
               >
                 <svg
                   className="w-5 h-5"
@@ -193,14 +197,14 @@ export default function LegacySiteShell({ children }) {
             <div className="space-y-4 text-sm text-gray-700">
 
               <div>
-                <p className="font-semibold text-gray-900 mb-1">후원 계좌</p>
-                <p>752601-04-331363 (국민은행)</p>
-                <p className="text-xs text-gray-600">예금주: 황금종교회(어게인1907평양대부흥)</p>
+                <p className="font-semibold text-gray-900 mb-1">{t("후원 계좌")}</p>
+                <p>{t("752601-04-331363 (국민은행)")}</p>
+                <p className="text-xs text-gray-600">{t("예금주: 황금종교회(어게인1907평양대부흥)")}</p>
               </div>
 
               <div className="pt-3 border-t border-gray-200">
                 <p className="text-xs text-gray-500">
-                  *후원된 금액은 전액 집회운영금으로 사용됩니다.
+                  {t("*후원된 금액은 전액 집회운영금으로 사용됩니다.")}
                 </p>
               </div>
             </div>
@@ -209,11 +213,17 @@ export default function LegacySiteShell({ children }) {
 
         {/* Footer */}
         <footer className="relative w-full">
-          <img
-            src="/images/footer.jpg"
-            alt="Again 1907 Footer"
-            className="w-full h-auto"
-          />
+          {en ? (
+            <div className="bg-[#1e1953] text-white text-center px-6 py-16 space-y-3">
+              <h2 className="text-xl font-bold">Previous gathering · Registration and inquiries</h2>
+              <p>Registration period: November 1, 2025 – January 25, 2026</p>
+              <a className="block underline" href="tel:01055120359">010-5512-0359</a>
+              <a className="inline-block bg-yellow-400 text-black p-3 rounded" href="https://pf.kakao.com/_Mtxlxdxj/chat">Again1907 on KakaoTalk</a>
+            </div>
+          ) : (
+            <Image src="/images/footer.jpg" alt="접수 및 문의 · 010-5512-0359 · 카카오톡 Again1907"
+              width={720} height={552} className="w-full h-auto" unoptimized />
+          )}
         </footer>
       </div>
   );

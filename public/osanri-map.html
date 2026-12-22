@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, follow">
   <title>오산리기도원 위치 · 카카오맵</title>
+  <script>
+    if (new URLSearchParams(location.search).get('lang') === 'en') {
+      document.documentElement.lang = 'en';
+      document.title = 'Osanri Prayer Mountain on Kakao Map';
+    }
+  </script>
   <style>
     html, body { margin: 0; width: 100%; background: #fff; }
     .root_daum_roughmap.root_daum_roughmap_landing { width: 100% !important; border: 0; padding: 0; box-sizing: border-box; }

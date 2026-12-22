@@ -1,0 +1,89 @@
+.language-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  color: white;
+  background: #071b30a6;
+  border: 1px solid #ffffff70;
+  border-radius: 999px;
+}
+.language-switch button[lang] {
+  font: 700 14px/1 Arial, sans-serif;
+  min-width: 40px;
+  min-height: 36px;
+  color: white;
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.language-switch button[lang][aria-pressed=true] { background: #fff4df; color: #092039; }
+.language-switch button:focus-visible { outline: 3px solid #ffbf75; outline-offset: 3px; }
+.gathering-page .invite-header-inner { flex-wrap: wrap; gap: 6px 12px; padding-block: 10px; }
+.gathering-page .detail-header-inner { flex-wrap: wrap; }
+html:lang(en) .gathering-page { word-break: normal; overflow-wrap: anywhere; }
+html:lang(en) .gathering-page :is(h1,h2,h3) { letter-spacing: -.025em; text-wrap: balance; }
+html:lang(en) .hero-korean {
+  font-size: clamp(34px, 5vw, 62px);
+  letter-spacing: -.025em;
+  line-height: 1.12;
+  white-space: normal;
+}
+html:lang(en) .hero-korean > span { display: block; }
+html:lang(en) .gathering-page :is(.prayer-layout .section-heading h2,.footer-brand-title,.invite-share-section h2 > span,.button,.theme-copy span,.hero-venue) { white-space: normal; }
+html:lang(en) .gathering-page .button { text-align: center; max-width: 100%; }
+html:lang(en) .gathering-page .timetable .timetable-period { white-space: normal; font-size: 16px; line-height: 1.35; }
+html:lang(en) .timetable :is(.timetable-person,.timetable-note,.timetable-session-title) { white-space: normal; overflow-wrap: anywhere; }
+html:lang(en) .gathering-page .timetable-day-picker button { font-size: 15px; }
+html:lang(en) .footer-brand, html:lang(en) .detail-brand { flex-wrap: wrap; }
+html:lang(en) .gathering-header nav > a { white-space: normal; text-align: center; }
+@media (min-width: 1101px) {
+  .gathering-header .language-switch, .detail-header .language-switch { order: 2; }
+  .gathering-header .header-inner { gap: 16px; }
+  .gathering-header nav { gap: 20px; }
+}
+@media (max-width: 1100px) {
+  .gathering-header .header-inner { flex-wrap: wrap; gap: 8px; padding-block: 12px; }
+  .gathering-header nav { width: 100%; justify-content: space-between; }
+  .gathering-page .hero-layout { padding-top: 195px; }
+  .gathering-page .detail-header-inner { flex-direction: row; align-items: center; }
+  .detail-header nav { width: 100%; }
+}
+@media (max-width: 760px) {
+  html:lang(en) .gathering-page .hero-date { font-size: clamp(16px, 4.4vw, 23px); gap: 5px; }
+  html:lang(en) .gathering-page .hero-layout { padding-top: 222px; }
+  html:lang(en) .gathering-header nav { font-size: 14px; }
+  html:lang(en) .gathering-page .speaker-description :is(h2,h3) { font-size: 19px; }
+  html:lang(en) .gathering-page .speaker-description p { font-size: 16px; }
+  html:lang(en) .gathering-page .footer-bottom { flex-wrap: wrap; gap: 10px; }
+  html:lang(en) .gathering-page .timetable .timetable-period { font-size: 14px; }
+  html:lang(en) .gathering-page .prayer-layout .section-heading h2 { font-size: 32px; }
+  .gathering-page .invite-header-inner .wordmark { font-size: 23px; }
+}
+
+
+.registration-help { padding: 14px 20px; background: #fff; color: #102a4c; font: 16px/1.65 Arial, sans-serif; }
+.registration-help summary { font-weight: 700; cursor: pointer; }
+.gathering-page .registration-help a { text-decoration: underline; }
+html:lang(en) .detail-facts { grid-template-columns: minmax(0, 7em) minmax(0, 1fr); gap: 10px; }
+html:lang(en) .gathering-page .hero-date time { white-space: nowrap; }
+html:lang(en) .gathering-page .hero-date { letter-spacing: normal; }
+html:lang(en) .gathering-page .hero-copy .hero-time-note { text-wrap: balance; }
+@media (max-width: 460px) {
+  .gathering-page .invite-header-inner .invite-home-link { display: none; }
+  .gathering-page .detail-header-inner .detail-brand { flex: 1; }
+  .gathering-page .detail-brand > span:last-child { font-size: 16px; }
+  .gathering-page .detail-header-inner .wordmark { font-size: 23px; }
+  html:lang(en) .gathering-page .hero-venue { font-size: 23px; }
+  html:lang(en) .gathering-page .timetable .timetable-period { width: 92px; padding-inline: 4px; }
+  html:lang(en) .detail-facts { grid-template-columns: 1fr; }
+  html:lang(en) .detail-facts dd { margin-bottom: 10px; }
+  html:lang(en) .gathering-page .hero-date { font-size: 16px; }
+  html:lang(en) .gathering-page .timetable .timetable-time { font-size: 15px; }
+}
+/* Keep English schedule row labels from breaking inside a word (e.g. Registration split before its last letter). */
+html:lang(en) .gathering-page .timetable .timetable-period { overflow-wrap: normal; word-break: normal; }
+@media (min-width: 761px) {
+  html:lang(en) .gathering-page .timetable .timetable-period { padding-inline: 8px; }
+}
